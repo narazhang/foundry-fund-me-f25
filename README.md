@@ -13,7 +13,9 @@ Foundry consists of:
 
 https://book.getfoundry.sh/
 
-## Usage
+## About
+This is a crowd sourcing app!
+more than 
 
 ### Build
 
