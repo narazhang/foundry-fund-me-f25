@@ -121,7 +121,10 @@ contract FundMeTes is Test {
         assertEq(endingFundMeBalance, 0);
 
         //开始的合约余额  +  合约拥有者的余额相= 等于合约拥有者的余额
-        assertEq(startingFundMeBalance + startingOwnerBalance, endingOwnerBalance);
+        assertEq(
+            startingFundMeBalance + startingOwnerBalance,
+            endingOwnerBalance
+        );
     }
 
     function testWithdrawFromMultipleFunders() public {
@@ -130,7 +133,11 @@ contract FundMeTes is Test {
         uint256 originalFundMeBalance = address(fundMe).balance; // 记录初始合约余额
 
         // Arrange: 模拟多个用户投资
-        for (uint160 i = startingFunderIndex; i < numberOfFunders + startingFunderIndex; i++) {
+        for (
+            uint160 i = startingFunderIndex;
+            i < numberOfFunders + startingFunderIndex;
+            i++
+        ) {
             hoax(address(i), STARTING_USER_BALANCE); // 为地址分配 ETH 并模拟
             fundMe.fund{value: SEND_VALUE}(); // 每个用户投资 1 ETH
         }
@@ -145,10 +152,15 @@ contract FundMeTes is Test {
 
         // Assert: 验证结果
         assert(address(fundMe).balance == 0); // 验证合约余额为 0
-        assert(startingFundedeBalance + startingOwnerBalance == fundMe.getOwner().balance); // 验证资金转移
+        assert(
+            startingFundedeBalance + startingOwnerBalance ==
+                fundMe.getOwner().balance
+        ); // 验证资金转移
 
-        uint256 expectedTotalValueWithdrawn = (numberOfFunders * SEND_VALUE) + originalFundMeBalance; // 预期提取总额
-        uint256 totalValueWithdrawn = fundMe.getOwner().balance - startingOwnerBalance; // 实际提取总额
+        uint256 expectedTotalValueWithdrawn = (numberOfFunders * SEND_VALUE) +
+            originalFundMeBalance; // 预期提取总额
+        uint256 totalValueWithdrawn = fundMe.getOwner().balance -
+            startingOwnerBalance; // 实际提取总额
         assert(expectedTotalValueWithdrawn == totalValueWithdrawn); // 验证提取金额正确
     }
 }
